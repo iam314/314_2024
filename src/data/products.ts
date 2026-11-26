@@ -66,9 +66,7 @@ export const products: Product[] = [
     "thumbAlt": "314 Blok display typeface by Lyudmil Dachev",
     "name": "314 blok",
     "type": "Display font",
-    "price": "€10",
-    // Temporarily hidden while the product page is finished. Remove to list it.
-    "hidden": true
+    "price": "€10"
   },
   {
     "slug": "314bits-font",

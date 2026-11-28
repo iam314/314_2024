@@ -122,5 +122,10 @@ export default defineConfig({
     // Newsletter Signup
     '/signup.html': 'https://www.iam314.com/newsletter/',
     '/signup': 'https://www.iam314.com/newsletter/',
+
+    // Link in bio (Instagram, TikTok, email signatures). A bare '/links' is
+    // already normalised to '/links/' by trailingSlash: 'always'.
+    '/link': 'https://www.iam314.com/links/',
+    '/bio': 'https://www.iam314.com/links/',
   },
 });

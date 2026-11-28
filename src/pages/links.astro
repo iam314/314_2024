@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { featuredProducts, rows } from '../data/links';
+import '../styles/links.css';
+
+const featured = featuredProducts();
+const year = new Date().getFullYear();
+
+/**
+ * Serve the small AVIF built by scripts/make-thumbs.mjs, not the 600–800px store
+ * thumb. These rows are 112px; the originals would cost ~95KB for three images on
+ * a phone in an in-app browser, which is most of what this page weighs.
+ *
+ * existsSync is the fallback: if the script has not run yet (a fresh clone served
+ * with plain `astro dev`, which bypasses the npm predev hook), fall back to the
+ * original rather than shipping a broken image.
+ */
+const thumbSrc = (product: { thumb: string }) => {
+  const small = product.thumb.replace(
+    '/images/store/',
+    '/images/store/thumbs/',
+  ).replace(/\.[^.]+$/, '.avif');
+  return existsSync(join(process.cwd(), 'public', small)) ? small : product.thumb;
+};
+
+const meta = {
+  title: 'Links – Lyudmil Dachev',
+  description:
+    'Everything design, print and screen. Prints, typefaces and things to buy, plus the fastest way to get in touch.',
+  link: 'https://www.iam314.com/links/',
+  ogImage: '/images/ogimages/opengraph.png',
+};
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  link={meta.link}
+  ogImage={meta.ogImage}
+  bare
+>
+  <div class="lk">
+    <header class="lk-head">
+      <div class="lk-top">
+        <a href="/" class="lk-logo" aria-label="Lyudmil Dachev — iam314.com">L</a>
+      </div>
+      <h1 class="lk-title">Everything design,<br>print and screen</h1>
+    </header>
+
+    <ul role="list" class="lk-products">
+      {
+        featured.map((product, i) => (
+          <li>
+            <a class="lk-product" href={product.href} aria-label={product.aria}>
+              <img
+                class="lk-thumb"
+                src={thumbSrc(product)}
+                width="112"
+                height="112"
+                alt=""
+                loading={i === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+              <span class="lk-product-text">
+                <span class="lk-product-name">{product.name}</span>
+                <span class="lk-product-type">{product.type}</span>
+              </span>
+              <span class="lk-product-price" set:html={product.price} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <ul role="list" class="lk-rows">
+      {
+        rows.map((row) => (
+          <li>
+            <a
+              class="lk-row"
+              href={row.href}
+              target={row.external ? '_blank' : undefined}
+              rel={row.external ? 'noopener noreferrer' : undefined}
+            >
+              <span>{row.label}</span>
+              <span class="lk-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <button type="button" class="lk-row" data-share>
+          <span data-share-label>Share this page</span>
+          <span class="lk-arrow" aria-hidden="true">↗</span>
+        </button>
+      </li>
+    </ul>
+
+    <p class="lk-status" role="status" aria-live="polite" data-status></p>
+
+    <footer class="lk-foot">
+      <p class="lk-credit">© {year} Lyudmil Dachev</p>
+    </footer>
+  </div>
+</BaseLayout>
+
+<script>
+  const status = document.querySelector<HTMLElement>('[data-status]');
+
+  const announce = (message: string) => {
+    if (status) status.textContent = message;
+  };
+
+  /**
+   * Copy text to the clipboard.
+   *
+   * navigator.clipboard is the modern path but it rejects in two cases that
+   * matter here: in-app browsers (Instagram, TikTok) that do not grant clipboard
+   * permission, and any non-secure context. The hidden-textarea + execCommand
+   * fallback is deprecated but still the only thing that works in those browsers.
+   */
+  const copyToClipboard = async (text: string) => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {
+      // fall through to the legacy path
+    }
+
+    try {
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.top = '-1000px';
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand('copy');
+      field.remove();
+      return copied;
+    } catch {
+      return false;
+    }
+  };
+
+  // --- Share the page itself ---
+  //
+  // navigator.share looks available on desktop Chrome but often resolves without
+  // ever showing a share sheet (and on a Mac with no share targets it can hang),
+  // so a click would do visibly nothing. Desktop users want the URL on their
+  // clipboard anyway. Native share is therefore mobile-only, decided by the
+  // pointer type rather than by feature detection.
+  const shareButton = document.querySelector<HTMLButtonElement>('[data-share]');
+  const shareLabel = document.querySelector<HTMLElement>('[data-share-label]');
+
+  const resetShareLabel = (original: string, delay: number) =>
+    setTimeout(() => {
+      if (shareLabel) shareLabel.textContent = original;
+    }, delay);
+
+  shareButton?.addEventListener('click', async () => {
+    const url = location.href;
+    const original = shareLabel?.textContent ?? 'Share this page';
+    const pointerIsCoarse = window.matchMedia('(pointer: coarse)').matches;
+
+    if (pointerIsCoarse && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title: document.title, url });
+        return;
+      } catch (error) {
+        // Cancelling the system sheet throws AbortError — not a failure.
+        if ((error as DOMException)?.name === 'AbortError') return;
+        // Real failure (or a browser that silently declines): fall back to copy.
+      }
+    }
+
+    const copied = await copyToClipboard(url);
+    const message = copied ? 'Link copied' : 'Copy failed — use the address bar';
+    if (shareLabel) shareLabel.textContent = message;
+    announce(message);
+    resetShareLabel(original, 2500);
+  });
+</script>

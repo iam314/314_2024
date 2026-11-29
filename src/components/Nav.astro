@@ -4,8 +4,24 @@
       <div class="nav-wrap nav-grid">
         <div class="nav-content">
           <div>
-            <a href="/" aria-label="Lyudmil Dachev home">
-              <div class="logo">L</div>
+            <a href="/" class="logo-link" aria-label="Lyudmil Dachev home">
+              <span class="logo">
+                <span class="logo-mark">L</span>
+                {/*
+                  Hover easter egg: the L becomes 3 + 1 = 4.
+
+                  One span per character, because the reveal is staggered and so
+                  each character needs its own clip to animate. Their order here
+                  is the order they arrive in, and the reverse of it the order
+                  they leave in.
+
+                  The equation is absolutely positioned (see lyudmils.css) so
+                  revealing it cannot move the nav, and aria-hidden because it is
+                  a decorative restatement of the same link — the anchor keeps
+                  its own label.
+                */}
+                <span class="logo-equation" aria-hidden="true"><span>3</span><span class="op">+</span><span>1</span><span class="op">=</span><span>4</span></span>
+              </span>
             </a>
           </div>
           <div class="links">

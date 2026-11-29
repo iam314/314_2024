@@ -161,8 +161,171 @@ h2 {
 }
 
 .logo {
+  /*
+    Reveal timing, in one place. --logo-wipe is how long the L takes to clip
+    away, --logo-lag how long the equation waits before it starts, --logo-reveal
+    how long one character takes to rise into view, --logo-step the stagger
+    between characters, and --logo-spread how long the tracking takes to open out.
+    The --logo-out-* values are the exit, which runs separately.
+  */
+  --logo-wipe: 0.28s;
+  --logo-lag: 0.28s;
+  --logo-reveal: 0.18s;
+  --logo-step: 0.08s;
+  --logo-spread: 0.3s;
+  /*
+    The exit runs on its own, tighter numbers: it should feel like the gesture
+    letting go, not another performance. Characters leave quicker and closer
+    together, and the L comes back quicker than it left.
+  */
+  --logo-out-reveal: 0.14s;
+  --logo-out-step: 0.04s;
+  --logo-wipe-out: 0.2s;
+  /*
+    When the L comes back is derived, not hand-set: it waits for the whole
+    equation to finish leaving. The last character to go is the 3, at 4 steps.
+  */
+  --logo-out-lag: calc(var(--logo-spread) + 4 * var(--logo-out-step) + var(--logo-out-reveal));
+
   font-size: clamp(1rem, 0.928rem + 0.36vw, 1.25rem);
   display: inline-block;
+  position: relative;
+  /*
+    Declared here, not inherited from the <a>, because the global
+    `a:hover { color: var(--color--black-40) }` would otherwise grey the mark
+    the moment it is hovered. A declaration always beats inheritance, so this
+    keeps the logo black (or white, above) and leaves the reveal as the only
+    thing that changes about it.
+  */
+  color: var(--color--black);
+}
+
+/*
+  The L turns into 3 + 1 = 4 on hover, in three beats.
+
+  In: the L is clipped away top to bottom; then the 3 is revealed on its own; then
+  the tracking opens out while the remaining characters rise one by one as the
+  line stretches to make room for them.
+
+  Out: the same thing unwound — the tracking collapses, the characters leave in
+  reverse order with the 4 first, and only then does the L wipe back in.
+
+  The equation is absolutely positioned from the mark's left edge, so the reveal
+  can never shift the nav or the page around it. It is set in Areal's ss10, where
+  the alternate 3, 1 and 4 live (ss02 in this file only swaps the letter t). The
+  + and = take the muted grey; the digits inherit, so dark mode costs nothing.
+*/
+/*
+  The L is wiped away vertically, not faded. `inset` grows from the top, so the
+  clip boundary travels down the glyph and the L is eaten from the top downwards.
+
+  clip-path rather than width or height: the mark keeps its box the whole time, so
+  the link keeps its hit area while the wipe runs and the reveal cannot be cut off
+  by the pointer leaving early. It is also what lets the wipe run vertically at
+  all — animating height on a line of text would just reflow.
+
+  Not faded at all: the equation and the mark are never both fully visible in this
+  spot, so there is nothing to cross-fade.
+*/
+.logo-mark {
+  display: inline-block;
+  clip-path: inset(0 0 0 0);
+  /* Hover-OUT timing: reversing the same inset runs the boundary back up from the
+     bottom, so the L grows back the way it went — and quicker than it left, so
+     the page does not sit empty for long. */
+  transition: clip-path var(--logo-wipe-out) ease-in-out var(--logo-out-lag);
+}
+
+.logo-equation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  user-select: none;
+  /*
+    Kept non-interactive at rest so this invisible strip does not swallow
+    hover and clicks over empty nav space. It becomes interactive only while the
+    link is already hovered, which is what lets the pointer drift from the L onto
+    the equation without the reveal snapping shut.
+  */
+  pointer-events: none;
+  letter-spacing: 0;
+  font-feature-settings: 'ss10' 1;
+  /*
+    Hover-OUT: the tracking collapses straight away, and the characters follow on
+    their own delays (see below).
+  */
+  transition: letter-spacing var(--logo-spread) ease-in-out;
+}
+
+/*
+  Each character is revealed by its own upward inset, which is what makes the
+  stagger possible: at 100% the visible band is empty and sits at the bottom of
+  the box, and as the inset falls to zero that band grows from the bottom up.
+  Insetting the bottom edge instead would grow it downwards, and the left/right
+  edges would give a horizontal wipe.
+
+  --i is the character's index, set by the nth-child rules below, so the timing
+  stays in one place and the markup stays plain.
+*/
+.logo-equation > * {
+  display: inline-block;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path var(--logo-out-reveal) ease-in-out;
+  /* Hover-OUT: reverse order — the 4 leaves first and the 3 last, so the whole
+     thing unwinds the way it wound up. */
+  transition-delay: calc((4 - var(--i)) * var(--logo-out-step));
+}
+
+.logo-equation > :nth-child(1) { --i: 0; }
+.logo-equation > :nth-child(2) { --i: 1; }
+.logo-equation > :nth-child(3) { --i: 2; }
+.logo-equation > :nth-child(4) { --i: 3; }
+.logo-equation > :nth-child(5) { --i: 4; }
+
+.logo-equation .op {
+  color: var(--color--black-40);
+}
+
+html.is-dark .logo-equation .op {
+  color: var(--color--white-40);
+}
+
+.logo-link:hover .logo-mark,
+.logo-link:focus-visible .logo-mark {
+  /*
+    Insetting the full height from the top empties the box, and because only the
+    top inset animates, the boundary is what travels: top to bottom on the way in.
+  */
+  clip-path: inset(100% 0 0 0);
+  /* Hover-IN: starts the moment the pointer arrives, with nothing in front of it,
+     so the wipe is the first thing you see. */
+  transition: clip-path var(--logo-wipe) ease-in-out;
+}
+
+/*
+  Hover-IN timings: the equation is there straight away and then opens up.
+  Tracking is set on the equation only, so the tracked string never affects the
+  width of the logo box it lives in.
+*/
+/*
+  Hover-IN, in three beats: the L wipes away; the 3 is revealed on its own; then
+  the tracking opens out and the remaining characters rise one by one as the line
+  stretches to make room for them.
+*/
+.logo-link:hover .logo-equation,
+.logo-link:focus-visible .logo-equation {
+  letter-spacing: 0.75em;
+  pointer-events: auto;
+  /* The spread waits until the 3 has finished revealing. */
+  transition-delay: calc(var(--logo-lag) + var(--logo-reveal));
+}
+
+.logo-link:hover .logo-equation > *,
+.logo-link:focus-visible .logo-equation > * {
+  clip-path: inset(0 0 0 0);
+  /* The 3 goes first, then each character follows one step behind the last. */
+  transition-delay: calc(var(--logo-lag) + var(--logo-reveal) + var(--i) * var(--logo-step));
 }
 
 .nav-links {
@@ -193,8 +356,11 @@ html.is-dark .logo {
   color: var(--color--white);
 }
 
+/*
+  .logo is deliberately absent here: the mark keeps its black or white on hover,
+  so the reveal is the only thing that changes about it.
+*/
 html.is-dark .nav-links:hover,
-html.is-dark .logo:hover,
 html.is-dark .nav-links.w--current {
   color: var(--color--white-40);
 }
@@ -241,6 +407,12 @@ html.is-dark .nav-links.w--current {
 @media (prefers-reduced-motion: reduce) {
   .nav-content[data-nav='hidden'] .logo,
   .nav-content[data-nav='hidden'] .links > * {
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+  /* The logo swap still happens, it just stops animating. */
+  .logo-mark,
+  .logo-equation {
     transition-duration: 0.001ms !important;
     transition-delay: 0ms !important;
   }

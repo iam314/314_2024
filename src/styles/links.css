@@ -49,7 +49,16 @@ html.is-dark .lk {
   letter-spacing: -0.02em;
   text-decoration: none;
   color: inherit;
-  transition: color 0.2s ease-in-out;
+}
+
+/*
+  Two classes, so this beats the site-wide `a:hover { color: black-40 }`. The
+  mark keeps its ink — and here it has no hover reveal either, matching the nav,
+  where the only response to hovering the logo is the 3 + 1 = 4 swap.
+*/
+.lk .lk-logo,
+.lk .lk-logo:hover {
+  color: inherit;
 }
 
 .lk-title {
@@ -181,9 +190,6 @@ html.is-dark .lk {
 /* ---------- interaction ---------- */
 
 @media (hover: hover) {
-  .lk-logo:hover {
-    color: var(--lk-muted);
-  }
   .lk-product:hover .lk-thumb {
     transform: scale(1.06);
   }

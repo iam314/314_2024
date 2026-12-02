@@ -177,9 +177,9 @@ export const productPages: Record<string, ProductPage> = {
         '/images/store/journal-1/journal-1-4.avif',
       ],
       offers: [
-        { name: '20 × 20 cm / 7.874 × 7.874 in', price: 12 },
-        { name: '30 × 30 cm / 11.811 × 11.811 in', price: 16 },
-        { name: '50 × 50 cm / 19.685 × 19.685 in', price: 22 },
+        { name: '20 × 20 cm / 7.874 × 7.874 in', price: 20 },
+        { name: '30 × 30 cm / 11.811 × 11.811 in', price: 30 },
+        { name: '50 × 50 cm / 19.685 × 19.685 in', price: 45 },
       ],
     },
   },

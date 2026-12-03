@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { featuredProducts, rows } from '../data/links';
+import { priceFrom } from '../data/productPages';
 import '../styles/links.css';
 
 const featured = featuredProducts();
@@ -67,7 +68,7 @@ const meta = {
                 <span class="lk-product-name">{product.name}</span>
                 <span class="lk-product-type">{product.type}</span>
               </span>
-              <span class="lk-product-price" set:html={product.price} />
+              <span class="lk-product-price" set:html={priceFrom(product.slug) ?? product.price} />
             </a>
           </li>
         ))

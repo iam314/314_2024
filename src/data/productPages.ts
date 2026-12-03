@@ -72,7 +72,7 @@ export const productPages: Record<string, ProductPage> = {
         src: '/images/store/stray/stray-1.avif',
         width: 1006,
         height: 1174,
-        alt: 'Stray — limited edition giclée print by Lyudmil Dachev, 30 × 40 cm / 11.811 × 15.748 in',
+        alt: 'Stray — limited edition giclée print by Lyudmil Dachev, 30 × 40 cm / 11.8 × 15.7 in',
       },
       {
         type: 'image',
@@ -105,11 +105,11 @@ export const productPages: Record<string, ProductPage> = {
       category: 'Art prints',
       productType: 'physical',
       material: 'Hahnemühle Photo Rag® Bright White fine art paper',
-      size: '30 × 40 cm / 11.811 × 15.748 in',
+      size: '30 × 40 cm / 11.8 × 15.7 in',
       additionalProperty: [
         { name: 'Print technique', value: 'Fine art giclée' },
-        { name: 'Signed', value: 'Hand-signed by the artist in graphite' },
-        { name: 'Dimensions', value: '30 × 40 cm / 11.811 × 15.748 in' },
+        { name: 'Signed', value: 'Numbered and hand-signed by the artist in graphite' },
+        { name: 'Dimensions', value: '30 × 40 cm / 11.8 × 15.7 in' },
       ],
       images: [
         '/images/store/stray/stray-1.avif',
@@ -118,6 +118,7 @@ export const productPages: Record<string, ProductPage> = {
       ],
     },
   },
+
 
   'journal-1-print': {
     gallery: [
@@ -168,7 +169,8 @@ export const productPages: Record<string, ProductPage> = {
       material: 'Premium matte photo paper, 180 g/m²',
       additionalProperty: [
         { name: 'Print technique', value: 'Full-colour inkjet print with a smooth, non-reflective finish' },
-        { name: 'Sizes', value: '20 × 20 cm / 7.874 × 7.874 in, 30 × 30 cm / 11.811 × 11.811 in, 50 × 50 cm / 19.685 × 19.685 in' },
+        { name: 'Sizes', value: '20 × 20 cm / 7.9 × 7.9 in, 30 × 30 cm / 11.8 × 11.8 in, 50 × 50 cm / 19.7 × 19.7 in' },
+        { name: 'Signed', value: 'Hand-signed by the artist in graphite' },
       ],
       images: [
         '/images/store/journal-1/journal-1-1.avif',
@@ -177,12 +179,13 @@ export const productPages: Record<string, ProductPage> = {
         '/images/store/journal-1/journal-1-4.avif',
       ],
       offers: [
-        { name: '20 × 20 cm / 7.874 × 7.874 in', price: 20 },
-        { name: '30 × 30 cm / 11.811 × 11.811 in', price: 30 },
-        { name: '50 × 50 cm / 19.685 × 19.685 in', price: 45 },
+        { name: '20 × 20 cm / 7.9 × 7.9 in', price: 20 },
+        { name: '30 × 30 cm / 11.8 × 11.8 in', price: 30 },
+        { name: '50 × 50 cm / 19.7 × 19.7 in', price: 45 },
       ],
     },
   },
+
 
   'kiss-print': {
     gallery: [
@@ -191,7 +194,7 @@ export const productPages: Record<string, ProductPage> = {
         src: '/images/store/thekiss/thekiss-1.avif',
         width: 1006,
         height: 1174,
-        alt: 'The Kiss — limited edition hand-pulled screen print by Lyudmil Dachev, 40 × 50 cm / 15.748 × 19.685 in',
+        alt: 'The Kiss — limited edition hand-pulled screen print by Lyudmil Dachev, 40 × 50 cm / 15.7 × 19.7 in',
       },
       {
         type: 'image',
@@ -213,12 +216,12 @@ export const productPages: Record<string, ProductPage> = {
       category: 'Art prints',
       productType: 'physical',
       material: 'Hand-pulled screen print on paper',
-      size: '40 × 50 cm / 15.748 × 19.685 in',
+      size: '40 × 50 cm / 15.7 × 19.7 in',
       additionalProperty: [
         { name: 'Print technique', value: 'Hand-pulled screen print' },
         { name: 'Edition', value: 'Limited edition of 9' },
-        { name: 'Signed', value: 'Signed and numbered by the artist' },
-        { name: 'Dimensions', value: '40 × 50 cm / 15.748 × 19.685 in' },
+        { name: 'Signed', value: 'Numbered and hand-signed by the artist in graphite' },
+        { name: 'Dimensions', value: '40 × 50 cm / 15.7 × 19.7 in' },
       ],
       images: [
         '/images/store/thekiss/thekiss-1.avif',
@@ -235,7 +238,7 @@ export const productPages: Record<string, ProductPage> = {
         src: '/images/store/thehorizon/thehorizon_1.avif',
         width: 1006,
         height: 1174,
-        alt: 'The horizon — limited edition hand-pulled screen print by Lyudmil Dachev, 25 × 17.5 cm / 9.842 × 6.889 in',
+        alt: 'The horizon — limited edition hand-pulled screen print by Lyudmil Dachev, 25 × 17.5 cm / 9.8 × 6.9 in',
       },
       {
         type: 'image',
@@ -250,12 +253,12 @@ export const productPages: Record<string, ProductPage> = {
       category: 'Art prints',
       productType: 'physical',
       material: 'Hand-pulled screen print on paper',
-      size: '25 × 17.5 cm / 9.842 × 6.889 in',
+      size: '25 × 17.5 cm / 9.8 × 6.9 in',
       additionalProperty: [
         { name: 'Print technique', value: 'Hand-pulled screen print' },
         { name: 'Edition', value: 'Limited edition of 5' },
-        { name: 'Signed', value: 'Signed and numbered by the artist' },
-        { name: 'Dimensions', value: '25 × 17.5 cm / 9.842 × 6.889 in' },
+        { name: 'Signed', value: 'Numbered and hand-signed by the artist in graphite' },
+        { name: 'Dimensions', value: '25 × 17.5 cm / 9.8 × 6.9 in' },
       ],
       images: [
         '/images/store/thehorizon/thehorizon_1.avif',
@@ -474,6 +477,20 @@ export const productPages: Record<string, ProductPage> = {
     },
   },
 };
+
+/**
+ * "Starting at" price for a product sold in multiple sizes/dimensions, e.g.
+ * "€30+" — the same notation the store already uses for pay-what-you-want
+ * ("€0+"). Returns null when the product has no `offers` or every option costs
+ * the same, so callers fall back to the single card price.
+ */
+export function priceFrom(slug: string): string | null {
+  const prices = productPages[slug]?.schema.offers?.map((offer) => offer.price);
+  if (!prices || prices.length < 2) return null;
+  const min = Math.min(...prices);
+  const max = Math.max(...prices);
+  return min === max ? null : `€${min}+`;
+}
 
 export function getProductPage(slug: string): ProductPage {
   const page = productPages[slug];

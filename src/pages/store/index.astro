@@ -1,9 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { products } from '../../data/products';
+import { priceFrom } from '../../data/productPages';
 
 const SITE = 'https://www.iam314.com';
 const visibleProducts = products.filter((p) => !p.hidden);
+
+// Products sold in several sizes show a "starting at" price (€30+) instead of
+// the single `price`; products without variants keep the exact figure.
+const priceLabel = (slug: string, fallback: string) => priceFrom(slug) ?? fallback;
 
 // Structured data for the listing page: an ItemList of the cards rendered below.
 // Each item points at its product page, which carries the Product + Offer node.
@@ -60,7 +65,7 @@ const meta = {
                     <div class="titleprice">
                       <h2 class="txt-smaller">{p.name}</h2>
                       <p class="subtxtgray">{p.type}</p>
-                      <p class="txt-smaller" set:html={p.price} />
+                      <p class="txt-smaller" set:html={priceLabel(p.slug, p.price)} />
                     </div>
                   </a>
                 </article>

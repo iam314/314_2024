@@ -18,12 +18,12 @@ export const products: Product[] = [
     "type": "Giclée print",
     "price": "€40"
   },
-  {
+            {
     // Thumbnail is the final Journal 1 artwork. Gallery + copy on the product
     // page (productPages.ts) still needs the real Journal 1 images/video.
     "slug": "journal-1-print",
     "href": "/store/journal-1-print/",
-    "aria": "Journal 1 (2024-2025) Print — €45",
+    "aria": "Journal 1 (2024-2025) Print — from €20",
     "thumb": "/images/store/journal-1/journal-1_thumb.avif",
     "thumbWidth": 800,
     "thumbHeight": 800,
@@ -32,7 +32,7 @@ export const products: Product[] = [
     "type": "Print",
     "price": "€45"
   },
-  {
+    {
     "slug": "horizon-print",
     "href": "/store/horizon-print/",
     "aria": "The Horizon Hand-Pulled Screen Print — €9",
@@ -71,7 +71,7 @@ export const products: Product[] = [
   {
     "slug": "314bits-font",
     "href": "/store/314bits-font/",
-    "aria": "314 Bits Display Font — From €10",
+    "aria": "314 Bits Display Font — from €10",
     "thumb": "/images/store/314bits/314bits.avif",
     "thumbWidth": 600,
     "thumbHeight": 600,

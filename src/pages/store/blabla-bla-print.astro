@@ -1,0 +1,155 @@
+---
+// PLACEHOLDER product page for the upcoming art show.
+//
+// Before pushing live:
+//  - swap the placeholder images under public/images/store/ for real artwork
+//  - the "Blabla bla" title is a placeholder too
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Faq from '../../components/Faq.astro';
+import ProductGallery from '../../components/ProductGallery.astro';
+import { getProductPage } from '../../data/productPages';
+
+const meta = {
+  title: "Blabla bla – Print in Three Sizes by Lyudmil Dachev",
+  description: "Blabla bla by Lyudmil Dachev is a hand-signed print on premium matte photo paper, in three sizes: 40 × 30, 70 × 50 and 100 × 70 cm. Ships worldwide.",
+  link: "https://www.iam314.com/store/blabla-bla-print/",
+  ogImage: "/images/ogimages/og-blabla-bla.png",
+  price: "65",
+  availability: "https://schema.org/InStock",
+};
+
+const { gallery, schema } = getProductPage('blabla-bla-print');
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  link={meta.link}
+  ogImage={meta.ogImage}
+  schemaType="product"
+  price={meta.price}
+  availability={meta.availability}
+  product={schema}
+  footerVariant="inner"
+>
+    <section class="wrap inner-store-hero">
+      <div class="grid">
+        <div class="productgallery-grid">
+          <ProductGallery items={gallery} label="Blabla bla print gallery" />
+        </div>
+        <div class="productdecription-grid">
+          <h1 class="txt-l">Blabla bla</h1>
+          <p class="txt-s" id="price-display">€30</p>
+          <p class="subtxtgray">Print</p>
+          <p class="paragraph1">
+            Original artwork by Lyudmil Dachev.<br>Printed on premium matte photo paper, 180 g/m². Rich, full-colour inkjet print, with a smooth, non-reflective finish.<br>Hand-signed by the artist in graphite.<br>Available in three sizes: 40 × 30 cm / 15.7 × 11.8 in, 70 × 50 cm / 27.6 × 19.7 in and 100 × 70 cm / 39.4 × 27.6 in.</p>
+          <div class="variant-selector">
+            <!-- Each size maps to a Payhip variant ID on product laQmI.
+                 Display prices: 40 × 30 cm €30, 70 × 50 cm €45, 100 × 70 cm €65. -->
+            <label for="size-select" class="subtxtgray">Size</label>
+            <select id="size-select" class="variant-select">
+              <option value="1796254311571" data-price="€30">40 × 30 cm / 15.7 × 11.8 in</option>
+              <option value="1796254354339" data-price="€45">70 × 50 cm / 27.6 × 19.7 in</option>
+              <option value="1796254389653" data-price="€65">100 × 70 cm / 39.4 × 27.6 in</option>
+            </select>
+          </div>
+          <div class="buttons">
+            <button type="button" class="add-btn" id="add-to-cart-btn">Add to cart</button>
+            <button type="button"
+              class="buy-btn buy-now-btn"
+              data-product="laQmI"
+              data-message="Thanks for buying Blabla bla!"
+              data-title="Blabla bla – print"
+            >Buy
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+<Faq />
+
+    <style>
+      .variant-selector {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .variant-selector label {
+        font-size: clamp(1rem, 0.986rem + 0.07vw, 1.05rem);
+        color: var(--color--black-40);
+      }
+      .variant-select {
+        appearance: none;
+        -webkit-appearance: none;
+        background: transparent;
+        border: 1px solid var(--color--black);
+        border-radius: 999rem;
+        padding: 1rem 1.25rem;
+        font-family: inherit;
+        font-size: clamp(1rem, 0.986rem + 0.07vw, 1.05rem);
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        color: var(--color--black);
+        width: 100%;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='black' stroke-width='1.5' d='M1 4l5 5 5-5'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1.25rem center;
+        padding-right: 2.5rem;
+      }
+      .variant-select:focus {
+        outline: none;
+        border-color: var(--color--black-40);
+      }
+    </style>
+
+<!-- STORE -->
+  <script is:inline data-astro-rerun>
+  (function () {
+    var select = document.getElementById('size-select');
+    var priceDisplay = document.getElementById('price-display');
+
+    function updatePrice() {
+      var selected = select.options[select.selectedIndex];
+      priceDisplay.textContent = selected.getAttribute('data-price');
+    }
+    select.addEventListener('change', updatePrice);
+
+    // Add to cart — call Payhip's cart API directly once the cart iframe is ready.
+    // The selected size's variant ID (from size-select) is passed as targetVariant.
+    document.getElementById('add-to-cart-btn').addEventListener('click', function () {
+      var variant = select.value;
+      var attempts = 0;
+      function tryAdd() {
+        attempts++;
+        var hasPayhip = window.Payhip && window.Payhip.Cart && window.Payhip.Cart.addItem;
+        var hasIframe = window.PayhipCartIframe && window.PayhipCartIframe.contentWindow;
+
+        if (hasPayhip && hasIframe) {
+          try {
+            Payhip.Cart.addItem({
+              product: 'laQmI',
+              targetVariant: variant
+            });
+          } catch (err) {
+            console.error('[blabla-bla] Payhip.Cart.addItem threw:', err);
+          }
+        } else if (attempts < 50) {
+          setTimeout(tryAdd, 100);
+        } else {
+          // Fallback — cart never initialised, open checkout directly with the size
+          Payhip.Checkout.open({
+            product: 'laQmI',
+            method: "overlay",
+            targetVariant: variant,
+            successUrl: "https://iam314.com/thanks/"
+          });
+        }
+      }
+      tryAdd();
+    });
+
+  })();
+  </script>
+</BaseLayout>

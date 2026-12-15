@@ -18,7 +18,73 @@ export const products: Product[] = [
     "type": "Giclée print",
     "price": "€40"
   },
-            {
+  // --- New prints for the upcoming art show -------------------------------
+  {
+    "slug": "journal-2-print",
+    "href": "/store/journal-2-print/",
+    "aria": "Journal 2 (2025-2026) Print — from €30",
+    "thumb": "/images/store/journal-2/journal-2_thumb.avif",
+    "thumbWidth": 800,
+    "thumbHeight": 800,
+    "thumbAlt": "Journal 2 (2025-2026) print by Lyudmil Dachev",
+    "name": "Journal 2 (2025-2026)",
+    "type": "Print",
+    "price": "€65",
+    "hidden": true
+  },
+  {
+    "slug": "winner-print",
+    "href": "/store/winner-print/",
+    "aria": "Winner Print — €30",
+    "thumb": "/images/store/winner/winner_thumb.avif",
+    "thumbWidth": 800,
+    "thumbHeight": 800,
+    "thumbAlt": "Winner print by Lyudmil Dachev",
+    "name": "Winner",
+    "type": "Print",
+    "price": "€30",
+    "hidden": true
+  },
+  {
+    "slug": "money-print",
+    "href": "/store/money-print/",
+    "aria": "Money Print — €30",
+    "thumb": "/images/store/money/money_thumb.avif",
+    "thumbWidth": 800,
+    "thumbHeight": 800,
+    "thumbAlt": "Money print by Lyudmil Dachev",
+    "name": "Money",
+    "type": "Print",
+    "price": "€30",
+    "hidden": true
+  },
+  {
+    "slug": "peace-print",
+    "href": "/store/peace-print/",
+    "aria": "Peace Print — €30",
+    "thumb": "/images/store/peace/peace_thumb.avif",
+    "thumbWidth": 800,
+    "thumbHeight": 800,
+    "thumbAlt": "Peace print by Lyudmil Dachev",
+    "name": "Peace",
+    "type": "Print",
+    "price": "€30",
+    "hidden": true
+  },
+  {
+    "slug": "happy-day-print",
+    "href": "/store/happy-day-print/",
+    "aria": "Happy day Print — €30",
+    "thumb": "/images/store/happy-day/happy-day_thumb.avif",
+    "thumbWidth": 800,
+    "thumbHeight": 800,
+    "thumbAlt": "Happy day print by Lyudmil Dachev",
+    "name": "Happy day",
+    "type": "Print",
+    "price": "€30",
+    "hidden": true
+  },
+  {
     // Thumbnail is the final Journal 1 artwork. Gallery + copy on the product
     // page (productPages.ts) still needs the real Journal 1 images/video.
     "slug": "journal-1-print",
@@ -32,7 +98,20 @@ export const products: Product[] = [
     "type": "Print",
     "price": "€45"
   },
-    {
+  {
+    "slug": "blabla-bla-print",
+    "href": "/store/blabla-bla-print/",
+    "aria": "Blabla bla Print — from €30",
+    "thumb": "/images/store/blabla-bla/blabla-bla_thumb.avif",
+    "thumbWidth": 800,
+    "thumbHeight": 800,
+    "thumbAlt": "Blabla bla print by Lyudmil Dachev",
+    "name": "Blabla bla",
+    "type": "Print",
+    "price": "€65",
+    "hidden": true
+  },
+  {
     "slug": "horizon-print",
     "href": "/store/horizon-print/",
     "aria": "The Horizon Hand-Pulled Screen Print — €9",

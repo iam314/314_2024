@@ -119,6 +119,160 @@ export const productPages: Record<string, ProductPage> = {
     },
   },
 
+  // --- New prints for the upcoming art show -------------------------------
+  // Galleries point at generated placeholder images. Swap the paths in each
+  // entry for the real artwork. Sizes are set; material / print technique still
+  // needs filling in once the edition is finalised. The `images` array must
+  // mirror `gallery`.
+  'peace-print': {
+    gallery: [
+      { type: 'image', src: '/images/store/peace/peace-1.avif', width: 1006, height: 1174, alt: 'Peace — print by Lyudmil Dachev on premium matte photo paper' },
+      { type: 'image', src: '/images/store/peace/peace-2.avif', width: 1006, height: 1174, alt: 'Peace print by Lyudmil Dachev — detail 1' },
+      { type: 'image', src: '/images/store/peace/peace-3.avif', width: 1006, height: 1174, alt: 'Peace print by Lyudmil Dachev — detail 2' },
+      { type: 'image', src: '/images/store/peace/peace-4.avif', width: 1006, height: 1174, alt: 'Peace print by Lyudmil Dachev — detail 3' },
+    ],
+    schema: {
+      sku: 'PEACE-PRINT',
+      category: 'Art prints',
+      productType: 'physical',
+      material: 'Premium matte photo paper, 180 g/m²',
+      size: '30 × 40 cm / 11.8 × 15.7 in',
+      additionalProperty: [
+        { name: 'Print technique', value: 'Full-colour inkjet print with a smooth, non-reflective finish' },
+        { name: 'Dimensions', value: '30 × 40 cm / 11.8 × 15.7 in' },
+        { name: 'Signed', value: 'Hand-signed by the artist in graphite' },
+      ],
+      images: [
+        '/images/store/peace/peace-1.avif',
+        '/images/store/peace/peace-2.avif',
+        '/images/store/peace/peace-3.avif',
+        '/images/store/peace/peace-4.avif',
+      ],
+    },
+  },
+
+  'winner-print': {
+    gallery: [
+      { type: 'image', src: '/images/store/winner/winner-1.avif', width: 1006, height: 1174, alt: 'Winner — print by Lyudmil Dachev on premium matte photo paper' },
+      { type: 'image', src: '/images/store/winner/winner-2.avif', width: 1006, height: 1174, alt: 'Winner print by Lyudmil Dachev — detail 1' },
+      { type: 'image', src: '/images/store/winner/winner-3.avif', width: 1006, height: 1174, alt: 'Winner print by Lyudmil Dachev — detail 2' },
+      { type: 'image', src: '/images/store/winner/winner-4.avif', width: 1006, height: 1174, alt: 'Winner print by Lyudmil Dachev — detail 3' },
+      { type: 'image', src: '/images/store/winner/winner-5.avif', width: 1006, height: 1174, alt: 'Winner print by Lyudmil Dachev — detail 4' },
+    ],
+    schema: {
+      sku: 'WINNER-PRINT',
+      category: 'Art prints',
+      productType: 'physical',
+      material: 'Premium matte photo paper, 180 g/m²',
+      size: '30 × 40 cm / 11.8 × 15.7 in',
+      additionalProperty: [
+        { name: 'Print technique', value: 'Full-colour inkjet print with a smooth, non-reflective finish' },
+        { name: 'Dimensions', value: '30 × 40 cm / 11.8 × 15.7 in' },
+        { name: 'Signed', value: 'Hand-signed by the artist in graphite' },
+      ],
+      images: [
+        '/images/store/winner/winner-1.avif',
+        '/images/store/winner/winner-2.avif',
+        '/images/store/winner/winner-3.avif',
+        '/images/store/winner/winner-4.avif',
+        '/images/store/winner/winner-5.avif',
+      ],
+    },
+  },
+
+  'money-print': {
+    gallery: [
+      { type: 'image', src: '/images/store/money/money-1.avif', width: 1006, height: 1174, alt: 'Money — print by Lyudmil Dachev on premium matte photo paper' },
+      { type: 'image', src: '/images/store/money/money-2.avif', width: 1006, height: 1174, alt: 'Money print by Lyudmil Dachev — detail 1' },
+      { type: 'image', src: '/images/store/money/money-3.avif', width: 1006, height: 1174, alt: 'Money print by Lyudmil Dachev — detail 2' },
+      { type: 'image', src: '/images/store/money/money-4.avif', width: 1006, height: 1174, alt: 'Money print by Lyudmil Dachev — detail 3' },
+    ],
+    schema: {
+      sku: 'MONEY-PRINT',
+      category: 'Art prints',
+      productType: 'physical',
+      material: 'Premium matte photo paper, 180 g/m²',
+      size: '30 × 40 cm / 11.8 × 15.7 in',
+      additionalProperty: [
+        { name: 'Print technique', value: 'Full-colour inkjet print with a smooth, non-reflective finish' },
+        { name: 'Dimensions', value: '30 × 40 cm / 11.8 × 15.7 in' },
+        { name: 'Signed', value: 'Hand-signed by the artist in graphite' },
+      ],
+      images: [
+        '/images/store/money/money-1.avif',
+        '/images/store/money/money-2.avif',
+        '/images/store/money/money-3.avif',
+        '/images/store/money/money-4.avif',
+      ],
+    },
+  },
+
+  'happy-day-print': {
+    gallery: [
+      { type: 'image', src: '/images/store/happy-day/happy-day-1.avif', width: 1006, height: 1174, alt: 'Happy day — light version print by Lyudmil Dachev on premium matte photo paper' },
+      { type: 'image', src: '/images/store/happy-day/happy-day-2.avif', width: 1006, height: 1174, alt: 'Happy day print by Lyudmil Dachev — light version detail 1' },
+      { type: 'image', src: '/images/store/happy-day/happy-day-3.avif', width: 1006, height: 1174, alt: 'Happy day print by Lyudmil Dachev — light version detail 2' },
+      { type: 'image', src: '/images/store/happy-day/happy-day-4.avif', width: 1006, height: 1174, alt: 'Happy day — dark version print by Lyudmil Dachev on premium matte photo paper' },
+      { type: 'image', src: '/images/store/happy-day/happy-day-5.avif', width: 1006, height: 1174, alt: 'Happy day print by Lyudmil Dachev — dark version detail 1' },
+      { type: 'image', src: '/images/store/happy-day/happy-day-6.avif', width: 1006, height: 1174, alt: 'Happy day print by Lyudmil Dachev — dark version detail 2' },
+    ],
+    schema: {
+      sku: 'HAPPY-DAY-PRINT',
+      category: 'Art prints',
+      productType: 'physical',
+      material: 'Premium matte photo paper, 180 g/m²',
+      size: '30 × 40 cm / 11.8 × 15.7 in',
+      additionalProperty: [
+        { name: 'Print technique', value: 'Full-colour inkjet print with a smooth, non-reflective finish' },
+        { name: 'Dimensions', value: '30 × 40 cm / 11.8 × 15.7 in' },
+        { name: 'Versions', value: 'Light, Dark' },
+        { name: 'Signed', value: 'Hand-signed by the artist in graphite' },
+      ],
+      images: [
+        '/images/store/happy-day/happy-day-1.avif',
+        '/images/store/happy-day/happy-day-2.avif',
+        '/images/store/happy-day/happy-day-3.avif',
+        '/images/store/happy-day/happy-day-4.avif',
+        '/images/store/happy-day/happy-day-5.avif',
+        '/images/store/happy-day/happy-day-6.avif',
+      ],
+    },
+  },
+
+  'journal-2-print': {
+    gallery: [
+      { type: 'image', src: '/images/store/journal-2/journal-2-1.avif', width: 1006, height: 1174, alt: 'Journal 2 (2025-2026) — print by Lyudmil Dachev on premium matte photo paper' },
+      { type: 'image', src: '/images/store/journal-2/journal-2-2.avif', width: 1006, height: 1174, alt: 'Journal 2 (2025-2026) print by Lyudmil Dachev — detail 1' },
+      { type: 'image', src: '/images/store/journal-2/journal-2-3.avif', width: 1006, height: 1174, alt: 'Journal 2 (2025-2026) print by Lyudmil Dachev — detail 2' },
+      { type: 'image', src: '/images/store/journal-2/journal-2-4.avif', width: 1006, height: 1174, alt: 'Journal 2 (2025-2026) print by Lyudmil Dachev — detail 3' },
+      { type: 'image', src: '/images/store/journal-2/journal-2-5.avif', width: 1006, height: 1174, alt: 'Journal 2 (2025-2026) print by Lyudmil Dachev — detail 4' },
+      { type: 'image', src: '/images/store/journal-2/journal-2-6.avif', width: 1006, height: 1174, alt: 'Journal 2 (2025-2026) print by Lyudmil Dachev — detail 5' },
+    ],
+    schema: {
+      sku: 'JOURNAL2-PRINT',
+      category: 'Art prints',
+      productType: 'physical',
+      material: 'Premium matte photo paper, 180 g/m²',
+      additionalProperty: [
+        { name: 'Print technique', value: 'Full-colour inkjet print with a smooth, non-reflective finish' },
+        { name: 'Sizes', value: '30 × 40 cm / 11.8 × 15.7 in, 50 × 70 cm / 19.7 × 27.6 in, 70 × 100 cm / 27.6 × 39.4 in' },
+        { name: 'Signed', value: 'Hand-signed by the artist in graphite' },
+      ],
+      images: [
+        '/images/store/journal-2/journal-2-1.avif',
+        '/images/store/journal-2/journal-2-2.avif',
+        '/images/store/journal-2/journal-2-3.avif',
+        '/images/store/journal-2/journal-2-4.avif',
+        '/images/store/journal-2/journal-2-5.avif',
+        '/images/store/journal-2/journal-2-6.avif',
+      ],
+      offers: [
+        { name: '30 × 40 cm / 11.8 × 15.7 in', price: 30 },
+        { name: '50 × 70 cm / 19.7 × 27.6 in', price: 45 },
+        { name: '70 × 100 cm / 27.6 × 39.4 in', price: 65 },
+      ],
+    },
+  },
 
   'journal-1-print': {
     gallery: [
@@ -186,6 +340,44 @@ export const productPages: Record<string, ProductPage> = {
     },
   },
 
+  // PLACEHOLDER: temporary name. Rename this key and the paths when the real
+  // title is set (see the matching note in products.ts).
+  'blabla-bla-print': {
+    gallery: [
+      { type: 'image', src: '/images/store/blabla-bla/blabla-bla-1.avif', width: 1006, height: 1174, alt: 'Blabla bla — print by Lyudmil Dachev on premium matte photo paper' },
+      { type: 'image', src: '/images/store/blabla-bla/blabla-bla-2.avif', width: 1006, height: 1174, alt: 'Blabla bla print by Lyudmil Dachev — detail 1' },
+      { type: 'image', src: '/images/store/blabla-bla/blabla-bla-3.avif', width: 1006, height: 1174, alt: 'Blabla bla print by Lyudmil Dachev — detail 2' },
+      { type: 'image', src: '/images/store/blabla-bla/blabla-bla-4.avif', width: 1006, height: 1174, alt: 'Blabla bla print by Lyudmil Dachev — detail 3' },
+      { type: 'image', src: '/images/store/blabla-bla/blabla-bla-5.avif', width: 1006, height: 1174, alt: 'Blabla bla print by Lyudmil Dachev — detail 4' },
+      { type: 'image', src: '/images/store/blabla-bla/blabla-bla-6.avif', width: 1006, height: 1174, alt: 'Blabla bla print by Lyudmil Dachev — detail 5' },
+      { type: 'image', src: '/images/store/blabla-bla/blabla-bla-7.avif', width: 1006, height: 1174, alt: 'Blabla bla print by Lyudmil Dachev — detail 6' },
+    ],
+    schema: {
+      sku: 'BLABLA-BLA-PRINT',
+      category: 'Art prints',
+      productType: 'physical',
+      material: 'Premium matte photo paper, 180 g/m²',
+      additionalProperty: [
+        { name: 'Print technique', value: 'Full-colour inkjet print with a smooth, non-reflective finish' },
+        { name: 'Sizes', value: '40 × 30 cm / 15.7 × 11.8 in, 70 × 50 cm / 27.6 × 19.7 in, 100 × 70 cm / 39.4 × 27.6 in' },
+        { name: 'Signed', value: 'Hand-signed by the artist in graphite' },
+      ],
+      images: [
+        '/images/store/blabla-bla/blabla-bla-1.avif',
+        '/images/store/blabla-bla/blabla-bla-2.avif',
+        '/images/store/blabla-bla/blabla-bla-3.avif',
+        '/images/store/blabla-bla/blabla-bla-4.avif',
+        '/images/store/blabla-bla/blabla-bla-5.avif',
+        '/images/store/blabla-bla/blabla-bla-6.avif',
+        '/images/store/blabla-bla/blabla-bla-7.avif',
+      ],
+      offers: [
+        { name: '40 × 30 cm / 15.7 × 11.8 in', price: 30 },
+        { name: '70 × 50 cm / 27.6 × 19.7 in', price: 45 },
+        { name: '100 × 70 cm / 39.4 × 27.6 in', price: 65 },
+      ],
+    },
+  },
 
   'kiss-print': {
     gallery: [

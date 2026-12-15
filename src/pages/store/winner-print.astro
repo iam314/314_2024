@@ -1,0 +1,67 @@
+---
+// PLACEHOLDER product page for the upcoming art show.
+//
+// Before pushing live:
+//  - fill in the edition details in the copy and in src/data/productPages.ts
+//  - swap the placeholder images under public/images/store/ for real artwork
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Faq from '../../components/Faq.astro';
+import ProductGallery from '../../components/ProductGallery.astro';
+import { getProductPage } from '../../data/productPages';
+
+const meta = {
+  title: "Winner – 30 × 40 cm Print by Lyudmil Dachev",
+  description: "Winner is an original print by Lyudmil Dachev on premium matte photo paper, hand-signed in graphite. 30 × 40 cm. Ships worldwide.",
+  link: "https://www.iam314.com/store/winner-print/",
+  ogImage: "/images/ogimages/og-winner.png",
+  price: "30",
+  availability: "https://schema.org/InStock",
+};
+
+const { gallery, schema } = getProductPage('winner-print');
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  link={meta.link}
+  ogImage={meta.ogImage}
+  schemaType="product"
+  price={meta.price}
+  availability={meta.availability}
+  product={schema}
+  footerVariant="inner"
+>
+    <section class="wrap inner-store-hero">
+      <div class="grid">
+        <div class="productgallery-grid">
+          <ProductGallery items={gallery} label="Winner print gallery" />
+        </div>
+        <div class="productdecription-grid">
+          <h1 class="txt-l">Winner</h1>
+          <p class="txt-s">€30</p>
+          <p class="subtxtgray">Print</p>
+          <p class="paragraph1">
+            Original artwork by Lyudmil Dachev.<br>Printed on premium matte photo paper, 180 g/m². Rich, full-colour inkjet print, with a smooth, non-reflective finish.<br>Hand-signed by the artist in graphite.<br>Dimensions: 30 × 40 cm / 11.8 × 15.7 in.
+          </p>
+          <div class="buttons">
+            <a href="https://payhip.com/b/zSjpW"
+              class="add-btn payhip-add-to-cart-button"
+              data-theme="none"
+              data-product="zSjpW">
+              Add to cart
+            </a>
+            <button type="button"
+              class="buy-btn buy-now-btn"
+              data-product="zSjpW"
+              data-message="Thanks for buying Winner print!"
+              data-title="Winner – print"
+            >Buy
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+<Faq />
+
+</BaseLayout>

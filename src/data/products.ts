@@ -29,8 +29,7 @@ export const products: Product[] = [
     "thumbAlt": "Journal 2 (2025-2026) print by Lyudmil Dachev",
     "name": "Journal 2 (2025-2026)",
     "type": "Print",
-    "price": "€65",
-    "hidden": true
+    "price": "€65"
   },
   {
     "slug": "winner-print",
@@ -42,8 +41,7 @@ export const products: Product[] = [
     "thumbAlt": "Winner print by Lyudmil Dachev",
     "name": "Winner",
     "type": "Print",
-    "price": "€30",
-    "hidden": true
+    "price": "€30"
   },
   {
     "slug": "money-print",
@@ -55,8 +53,7 @@ export const products: Product[] = [
     "thumbAlt": "Money print by Lyudmil Dachev",
     "name": "Money",
     "type": "Print",
-    "price": "€30",
-    "hidden": true
+    "price": "€30"
   },
   {
     "slug": "peace-print",
@@ -68,8 +65,7 @@ export const products: Product[] = [
     "thumbAlt": "Peace print by Lyudmil Dachev",
     "name": "Peace",
     "type": "Print",
-    "price": "€30",
-    "hidden": true
+    "price": "€30"
   },
   {
     "slug": "happy-day-print",
@@ -81,8 +77,7 @@ export const products: Product[] = [
     "thumbAlt": "Happy day print by Lyudmil Dachev",
     "name": "Happy day",
     "type": "Print",
-    "price": "€30",
-    "hidden": true
+    "price": "€30"
   },
   {
     // Thumbnail is the final Journal 1 artwork. Gallery + copy on the product
@@ -108,8 +103,7 @@ export const products: Product[] = [
     "thumbAlt": "Blabla bla print by Lyudmil Dachev",
     "name": "Blabla bla",
     "type": "Print",
-    "price": "€65",
-    "hidden": true
+    "price": "€65"
   },
   {
     "slug": "horizon-print",

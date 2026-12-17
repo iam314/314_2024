@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Faq from '../../components/Faq.astro';
+import ProductGallery from '../../components/ProductGallery.astro';
+import { getProductPage } from '../../data/productPages';
+
+const meta = {
+  title: "314 x Phine – Badge Tote Bag by Lyudmil Dachev",
+  description: "314 x Phine is a one size tote bag with a Phine badge and an inner pocket, made by Phine. Ships worldwide.",
+  link: "https://www.iam314.com/store/314-phine-tote-2/",
+  ogImage: "/images/ogimages/og-314-phine-tote-2.png",
+  price: "25",
+  availability: "https://schema.org/InStock",
+};
+
+const { gallery, schema } = getProductPage('314-phine-tote-2');
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  link={meta.link}
+  ogImage={meta.ogImage}
+  schemaType="product"
+  price={meta.price}
+  availability={meta.availability}
+  product={schema}
+  footerVariant="inner"
+>
+    <section class="wrap inner-store-hero">
+      <div class="grid">
+        <div class="productgallery-grid">
+          <ProductGallery items={gallery} label="314 x Phine badge tote bag gallery" />
+        </div>      
+        <div class="productdecription-grid">
+          <h1 class="txt-l">314 x Phine</h1>
+          <p class="txt-s">€25</p>
+          <p class="subtxtgray">Badge tote bag with inner pocket</p>
+          <p class="paragraph1">
+            One size tote bag with a Phine badge, made by Phine.</p>
+          <div class="buttons">
+            <a href="https://payhip.com/b/luyXa?redirect=https://iam314.com/thank-you.html"
+              class="add-btn payhip-add-to-cart-button"
+              data-theme="none"
+              data-product="luyXa">
+              Add to cart
+            </a>
+            <button type="button"
+              class="buy-btn buy-now-btn"
+              data-product="luyXa"
+              data-message="Thanks for buying the 314 x Phine badge tote bag!"
+              data-title="314 x Phine – badge tote bag"
+            >Buy
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+<Faq />
+
+</BaseLayout>

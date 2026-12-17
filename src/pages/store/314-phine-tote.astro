@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Faq from '../../components/Faq.astro';
+import ProductGallery from '../../components/ProductGallery.astro';
+import { getProductPage } from '../../data/productPages';
+
+const meta = {
+  title: "314 x Phine – Printed Tote Bag by Lyudmil Dachev",
+  description: "314 x Phine is a one size tote bag with an all-over print by Lyudmil Dachev, made by Phine. Ships worldwide.",
+  link: "https://www.iam314.com/store/314-phine-tote/",
+  ogImage: "/images/ogimages/og-314-phine-tote.png",
+  price: "20",
+  availability: "https://schema.org/InStock",
+};
+
+const { gallery, schema } = getProductPage('314-phine-tote');
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  link={meta.link}
+  ogImage={meta.ogImage}
+  schemaType="product"
+  price={meta.price}
+  availability={meta.availability}
+  product={schema}
+  footerVariant="inner"
+>
+    <section class="wrap inner-store-hero">
+      <div class="grid">
+        <div class="productgallery-grid">
+          <ProductGallery items={gallery} label="314 x Phine printed tote bag gallery" />
+        </div>      
+        <div class="productdecription-grid">
+          <h1 class="txt-l">314 x Phine</h1>
+          <p class="txt-s">€20</p>
+          <p class="subtxtgray">Printed tote bag</p>
+          <p class="paragraph1">
+            Original artwork by Lyudmil Dachev. One size tote bag with an all-over print, made by Phine.</p>
+          <div class="buttons">
+            <a href="https://payhip.com/b/2u6gY?redirect=https://iam314.com/thank-you.html"
+              class="add-btn payhip-add-to-cart-button"
+              data-theme="none"
+              data-product="2u6gY">
+              Add to cart
+            </a>
+            <button type="button"
+              class="buy-btn buy-now-btn"
+              data-product="2u6gY"
+              data-message="Thanks for buying the 314 x Phine printed tote bag!"
+              data-title="314 x Phine – printed tote bag"
+            >Buy
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+<Faq />
+
+</BaseLayout>

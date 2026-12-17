@@ -423,6 +423,102 @@ export const productPages: Record<string, ProductPage> = {
     },
   },
 
+  '314-phine-tote': {
+    gallery: [
+      {
+        type: 'image',
+        src: '/images/store/314-phine-tote/314-phine-tote-1.avif',
+        width: 1006,
+        height: 1174,
+        alt: '314 x Phine printed tote bag by Lyudmil Dachev — black cotton tote covered in white hand-drawn artwork, held up by its handles',
+      },
+      {
+        type: 'image',
+        src: '/images/store/314-phine-tote/314-phine-tote-2.avif',
+        width: 1006,
+        height: 1174,
+        alt: '314 x Phine printed tote bag by Lyudmil Dachev — the all-over doodle print held against a dark background',
+      },
+      {
+        type: 'image',
+        src: '/images/store/314-phine-tote/314-phine-tote-3.avif',
+        width: 1006,
+        height: 1174,
+        alt: '314 x Phine printed tote bag worn over the shoulder',
+      },
+      {
+        type: 'image',
+        src: '/images/store/314-phine-tote/314-phine-tote-4.avif',
+        width: 1006,
+        height: 1174,
+        alt: '314 x Phine printed tote bag by Lyudmil Dachev — the full all-over hand-drawn artwork, laid flat',
+      },
+    ],
+    schema: {
+      sku: '314-PHINE-TOTE',
+      category: 'Tote bags',
+      productType: 'physical',
+      material: 'Cotton canvas',
+      size: 'One size',
+      additionalProperty: [
+        { name: 'Collaboration', value: '314 x Phine' },
+        { name: 'Artwork', value: 'All-over hand-drawn 314 artwork' },
+        { name: 'Colour', value: 'Black with white print' },
+        { name: 'Label', value: 'Phine woven label' },
+      ],
+      images: [
+        '/images/store/314-phine-tote/314-phine-tote-1.avif',
+        '/images/store/314-phine-tote/314-phine-tote-2.avif',
+        '/images/store/314-phine-tote/314-phine-tote-3.avif',
+        '/images/store/314-phine-tote/314-phine-tote-4.avif',
+      ],
+    },
+  },
+
+  '314-phine-tote-2': {
+    gallery: [
+      {
+        type: 'image',
+        src: '/images/store/314-phine-tote-2/314-phine-tote-2-1.avif',
+        width: 1006,
+        height: 1174,
+        alt: '314 x Phine badge tote bag by Lyudmil Dachev — plain black tote with the Phine woven badge, held up',
+      },
+      {
+        type: 'image',
+        src: '/images/store/314-phine-tote-2/314-phine-tote-2-2.avif',
+        width: 1006,
+        height: 1174,
+        alt: '314 x Phine badge tote bag worn on the shoulder',
+      },
+      {
+        type: 'image',
+        src: '/images/store/314-phine-tote-2/314-phine-tote-2-3.avif',
+        width: 1006,
+        height: 1174,
+        alt: '314 x Phine badge tote bag by Lyudmil Dachev — close-up of the Phine woven badge',
+      },
+    ],
+    schema: {
+      sku: '314-PHINE-TOTE-2',
+      category: 'Tote bags',
+      productType: 'physical',
+      material: 'Cotton canvas',
+      size: 'One size',
+      additionalProperty: [
+        { name: 'Collaboration', value: '314 x Phine' },
+        { name: 'Badge', value: 'Phine woven badge' },
+        { name: 'Inner pocket', value: 'Yes' },
+        { name: 'Colour', value: 'Black' },
+      ],
+      images: [
+        '/images/store/314-phine-tote-2/314-phine-tote-2-1.avif',
+        '/images/store/314-phine-tote-2/314-phine-tote-2-2.avif',
+        '/images/store/314-phine-tote-2/314-phine-tote-2-3.avif',
+      ],
+    },
+  },
+
   'horizon-print': {
     gallery: [
       {

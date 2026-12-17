@@ -105,6 +105,31 @@ export const products: Product[] = [
     "type": "Print",
     "price": "€65"
   },
+  // --- 314 x Phine tote bags ----------------------------------------------
+  {
+    "slug": "314-phine-tote",
+    "href": "/store/314-phine-tote/",
+    "aria": "314 x Phine Printed Tote Bag — €20",
+    "thumb": "/images/store/314-phine-tote/314-phine-tote_thumb.avif",
+    "thumbWidth": 800,
+    "thumbHeight": 800,
+    "thumbAlt": "314 x Phine printed tote bag by Lyudmil Dachev — black cotton tote covered in white hand-drawn artwork",
+    "name": "314 x Phine",
+    "type": "Printed tote bag",
+    "price": "€20"
+  },
+  {
+    "slug": "314-phine-tote-2",
+    "href": "/store/314-phine-tote-2/",
+    "aria": "314 x Phine Badge Tote Bag — €25",
+    "thumb": "/images/store/314-phine-tote-2/314-phine-tote-2_thumb.avif",
+    "thumbWidth": 800,
+    "thumbHeight": 800,
+    "thumbAlt": "314 x Phine badge tote bag by Lyudmil Dachev — plain black tote with the Phine woven badge",
+    "name": "314 x Phine",
+    "type": "Badge tote bag",
+    "price": "€25"
+  },
   {
     "slug": "horizon-print",
     "href": "/store/horizon-print/",

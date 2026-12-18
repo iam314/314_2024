@@ -183,7 +183,7 @@
         method: 'overlay',
         message: btn.dataset.message,
         title: btn.dataset.title,
-        successUrl: 'https://iam314.com/thanks/',
+        successUrl: 'https://www.iam314.com/thanks/',
         ...(select ? { targetVariant: select.value } : {}),
       });
     });
